@@ -1,0 +1,5 @@
+{
+  "name": "Artfact AI",
+  "description": "An AI-powered image generation application using Badshah Gaming Ultra AI to create stunning artwork from text prompts. Features user authentication and a gallery to display results.",
+  "requestFramePermissions": []
+}
