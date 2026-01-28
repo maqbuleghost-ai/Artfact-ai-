@@ -10,8 +10,9 @@
 
 
 
+
+
 import React, { useState, useEffect, useCallback } from 'react';
-import { SpeedInsights } from '@vercel/speed-insights/react';
 import AuthScreen from './components/AuthScreen';
 import AppScreen from './components/AppScreen';
 import SplashScreen from './components/SplashScreen';
@@ -122,12 +123,13 @@ const App: React.FC = () => {
         setImages([]);
         try {
             const fullPrompt = `${payload.prompt}, ${payload.style} style`;
-            let generatedCount = 0;
-            await generateImagesFromPrompt(fullPrompt, payload.ratio, (newImage) => {
-                setImages(prev => [...prev, newImage]);
-                generatedCount++;
-            });
-            if (generatedCount === 0) throw new Error("API did not return any valid images.");
+            const generatedImages = await generateImagesFromPrompt(fullPrompt, payload.ratio);
+
+            if (generatedImages.length === 0) {
+                throw new Error("API did not return any valid images.");
+            }
+
+            setImages(generatedImages);
             showToast("Images generated successfully!", 'success');
         } catch (error) {
             console.error("Error generating images:", error);
@@ -225,7 +227,6 @@ const App: React.FC = () => {
                 />
             )}
             <Toast {...toast} onDismiss={() => setToast({ ...toast, show: false })} />
-            <SpeedInsights />
         </div>
     );
 };
