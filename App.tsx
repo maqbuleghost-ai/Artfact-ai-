@@ -12,6 +12,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Analytics } from '@vercel/analytics/react';
 import AuthScreen from './components/AuthScreen';
 import AppScreen from './components/AppScreen';
 import SplashScreen from './components/SplashScreen';
@@ -225,6 +226,7 @@ const App: React.FC = () => {
                 />
             )}
             <Toast {...toast} onDismiss={() => setToast({ ...toast, show: false })} />
+            <Analytics />
             <SpeedInsights />
         </div>
     );
